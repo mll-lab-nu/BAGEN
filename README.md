@@ -4,7 +4,7 @@
 <p align="center"><img src="public/BAGEN_logo.png" width="260px" alt="BAGEN logo" /></p>
 
 <p align="center">
-  <strong>BAGEN</strong> studies whether agents can estimate token, time, money, and storage costs mid-completing a task.
+  <strong>BAGEN</strong> studies whether agents can estimate token, time, money, and storage costs while completing a task.
 </p>
 <p align="center">
   We provide rollout logging, budget-estimation benchmarks, experiment trajectories, and SFT/RL for training budget-aware agents.
@@ -83,11 +83,6 @@ The dataset is organized into two main directories:
   pairs, evaluator outputs, model predictions, and aggregate records used for
   benchmark scoring or downstream budget-RL data preparation.
 
-On the project machine, the current staging copy is:
-
-- `/u/ylin30/database/origin`
-- `/u/ylin30/database/estimation`
-
 The Hugging Face repository also includes `manifest.jsonl`, a file index with
 paths, sizes, and direct download URLs for the uploaded artifacts. Local
 environment/training datasets used by the codebase live under `data/`, but large
@@ -96,7 +91,7 @@ dataset repository when needed.
 
 ## Method
 
-The benchmark is organized as a two-pass pipeline:
+The benchmark is organized as a two-pass pipeline, followed by optional training:
 
 1. **Original rollout collection.** Run a task model in an environment and save
    both rollout artifacts and dialogue JSON logs.
@@ -117,7 +112,7 @@ The benchmark is organized as a two-pass pipeline:
 ## Getting Started
 
 ```bash
-git clone --recurse-submodules <repo-url>
+git clone --recurse-submodules https://github.com/mll-lab-nu/BAGEN.git
 cd BAGEN
 conda create -n bagen python=3.12 -y
 conda activate bagen
@@ -224,7 +219,7 @@ expects these to stay outside Git:
 
 - `results/`, `logs/`, `wandb/`, `outputs/`, `model_saving/`
 - `data/`, `search_data/`, downloaded search indices, and raw Warehouse data
-- local PDFs such as `Budget_NeurIPS_2026*.pdf`
+- local PDFs and manuscript drafts
 - API keys, `.env` files, and machine-specific absolute paths
 
 The Warehouse data used by the paper should be released only in anonymized form.

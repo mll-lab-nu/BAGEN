@@ -1,5 +1,5 @@
 **/*.pt
-Budget_NeurIPS_2026*.pdf
+Budget_*.pdf
 **/checkpoints
 **/wget-log
 **/_build/
